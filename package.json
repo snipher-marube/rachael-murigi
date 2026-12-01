@@ -1,0 +1,14 @@
+{
+  "name": "rachael-murigi-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Landing page for an independent, fee-only financial advisor (Rachael Murigi)",
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

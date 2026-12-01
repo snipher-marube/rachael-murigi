@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@source "../index.html";
+
+/* Design tokens: warm paper ramp, one sunrise-amber accent */
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+
+  --color-paper: #f7f4ee;
+  --color-card: #fdfbf7;
+  --color-raised: #efe9df;
+  --color-ink: #1f1b16;
+  --color-ink-2: #5e554a;
+  --color-ink-3: #756c60;
+
+  --color-night: #161513;
+  --color-night-card: #1e1c19;
+  --color-night-raised: #282521;
+  --color-cream: #efe9de;
+  --color-cream-2: #aaa398;
+  --color-cream-3: #8a847a;
+
+  --color-amber: #b45a17;
+  --color-amber-ink: #8f4410;
+  --color-amber-soft: #e8a15c;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f7f4ee;
+    color: #1f1b16;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #e8a15c;
+    color: #1f1b16;
+  }
+  :focus-visible {
+    outline: 2px solid #b45a17;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .hairline {
+    border-color: color-mix(in srgb, #1f1b16 10%, transparent);
+  }
+  .hairline-dark {
+    border-color: color-mix(in srgb, #efe9de 12%, transparent);
+  }
+
+  /* Hero: video scene, paper wash on the text side, fade into the page at the bottom */
+  .hero-wash {
+    background:
+      linear-gradient(100deg, rgb(247 244 238 / 0.72) 0%, rgb(247 244 238 / 0.38) 34%, rgb(247 244 238 / 0) 58%),
+      linear-gradient(to bottom, rgb(247 244 238 / 0) 62%, rgb(247 244 238 / 0.9) 92%, #f7f4ee 100%);
+  }
+
+  /* Header turns solid once the page scrolls */
+  .site-header[data-scrolled="true"] {
+    background-color: rgb(247 244 238 / 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: color-mix(in srgb, #1f1b16 8%, transparent);
+  }
+
+  /* Statement: each word fills from muted to cream as it scrolls past */
+  .statement .w {
+    color: #5a554e;
+    transition: color 240ms var(--ease-out-soft);
+  }
+  .statement .w.on {
+    color: #efe9de;
+  }
+
+  /* FAQ open state */
+  details[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+}
+
+/* Entrance: one short fade and rise, staggered */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rise {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .js .rise.in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 700ms var(--ease-out-soft),
+      transform 700ms var(--ease-out-soft);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .plan-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .js .plan-line.in {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1400ms var(--ease-out-soft) 500ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .statement .w {
+    color: #efe9de;
+    transition: none;
+  }
+  .hero-video {
+    display: none;
+  }
+}
